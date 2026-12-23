@@ -1,5 +1,11 @@
 # See what a pull request changes for customers
 
+## Local comparison
+
+Run two [terminal commands](getting-started.md) to make a product map from a Git project and compare a branch or PR. Open the generated HTML directly on your computer. Review changed files, search for detected actions or API paths and explore which callers may be affected. No hosted application or external analysis service is required. These links are inferred from code.
+
+## Optional checkout example
+
 A developer adds coupon support. The checkout page looks almost identical, yet a new service can now prevent an order from completing. Product Diff puts that change on a map that a developer, tester and product manager can review together.
 
 ## Three questions for a review
@@ -18,7 +24,7 @@ A developer adds coupon support. The checkout page looks almost identical, yet a
 | QA tester | Replay the outage and check that payment and order creation are skipped. |
 | Product manager | Compare the final receipt totals and decide what the customer should see on failure. |
 
-## Scope of this preview
+## Scope of the checkout example
 
 This is a guided example with one checkout, one sample change and two scenarios. No account, card details or production data are required to run it locally. Recent sample traces stay in your browser. Animation speed is for readability and cannot be used to measure application performance.
 

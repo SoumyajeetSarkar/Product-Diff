@@ -31,6 +31,8 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: npm run check
+        env:
+          PRODUCT_DIFF_CHROME: google-chrome
       - name: Prepare verified Worker archive
         if: matrix.node == 24
         run: |

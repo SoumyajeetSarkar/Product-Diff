@@ -6,7 +6,9 @@
     "test": "node --test",
     "build": "node build.js",
     "dev": "node dev.js",
-    "check": "npm run build && npm test"
+    "check": "npm run build && npm test",
+    "index": "node cli/main.js index",
+    "diff": "node cli/main.js diff"
   },
   "engines": {
     "node": ">=22"

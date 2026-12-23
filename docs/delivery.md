@@ -8,7 +8,7 @@ Run `npm run check` from the repository root. CI runs that command on Node.js 22
 
 - `flow.test.js` checks the graph patch, route sequence, amounts, failure isolation and method handling.
 - `worker.test.js` builds the Worker, checks its HTML and script syntax, and exercises repeated requests against the packaged endpoint.
-- Browser interaction checks remain manual. Use the checklist in [getting started](getting-started.md) before a release.
+- `cli.test.js` creates a temporary Git fixture, exercises both commands, checks the cache and tests PR fetches against a local remote. CI sets PRODUCT_DIFF_CHROME to run a headless Chrome check of report controls. The checkout simulator browser checks remain manual. Use the checklist in [getting started](getting-started.md) before a release.
 
 The Node 24 job uploads the Worker and license as a tarball alongside a SHA-256 checksum. Download the product-diff-worker artifact from a successful run within 14 days.
 

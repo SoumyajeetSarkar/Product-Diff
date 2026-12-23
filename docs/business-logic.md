@@ -1,6 +1,12 @@
 # Business logic
 
-## What is being compared
+## Rules for local Git reports
+
+The user selects a parent and a target. A direct comparison uses both commit tips. A PR-style comparison replaces the starting snapshot with the common ancestor, so upstream-only work is excluded. The selected parent remains visible in the header.
+
+Added and removed files exist on only one side. Modified files have different Git object IDs at the same path. Impacted files have identical content but depend directly or indirectly on changed files through a recognized link in either version. The tool reports possible effects without assigning a severity or automatically approving a change.
+
+## What the optional checkout sandbox compares
 
 The baseline checkout takes a payment directly after the order API. The sample PR redirects the order API through a coupon service. A new failure path now exists before payment. The UI always compares the same starting basket.
 

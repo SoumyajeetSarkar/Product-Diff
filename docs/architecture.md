@@ -1,6 +1,20 @@
 # Architecture
 
-## What runs today
+## Local product maps
+
+The two CLI commands use only Node built-ins and the local Git executable. The source indexer and report renderer are separate from the optional Worker sandbox.
+
+- **Index** resolves a ref to a full commit ID, enumerates its Git tree and reads selected blobs in batches. A versioned JSON snapshot stores filenames, blob IDs and extracted hints. The baseline HTML uses the same renderer as the comparison.
+- **Compare** loads cached snapshots when available. It reuses matching source blobs from the baseline while parsing a new target. It recomputes dependency links for the whole snapshot because unchanged imports may resolve differently. Each cached commit still stores a full metadata snapshot.
+- **Report** embeds the comparison data, CSS and browser code into one file. The dependency view uses direct neighbors. A bounded search looks for one possible path to nearby UI or request hints. No target code runs.
+
+### Scope and limitations
+
+The inventory includes tracked files of every type. Extraction covers common JavaScript, TypeScript, HTML, Vue and Svelte files up to 1 MiB, excluding selected generated and dependency folders. Heuristics recognize literal relative imports, common @/ aliases, selected Next.js API routes, basic router calls, UI labels, handlers, table names and literal request paths. Comments and strings can produce false positives. Computed paths, some framework conventions and custom aliases can leave gaps. The analysis has no proof that a handler calls a given endpoint.
+
+Changed paths are compared by Git object ID. Mode-only edits are omitted and renames appear as removal plus addition. Unchanged dependents are found by walking reverse edges from both revisions. Counts are file counts. Paths with no detected links may still be affected.
+
+## Optional checkout sandbox
 
 ```mermaid
 flowchart TD
@@ -54,4 +68,4 @@ The browser stores the most recent pair for each scenario in localStorage under 
 | Merge | Verify the actual merge commit before promoting a snapshot. Recompute affected records after a rebase. Periodically compare incremental results with a clean build. |
 | Isolation | Keep each repository and organization separate. Use disposable test environments and synthetic data. Remove secrets and personal data before retaining any trace. |
 
-The prototype has no repository ingestion, worker queue, persistent graph database, live distributed tracing or tenant model. The data above describes the proposed evolution.
+The prototype has no hosted repository ingestion, worker queue, persistent graph database, live distributed tracing or tenant model. The data above describes the proposed evolution.

@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased · 2026-12-23
+## Unreleased · 2026-12-24
+
+- Added interactive local indexing and standalone HTML comparison reports for Git refs and GitHub PR heads.
+- Added cached blob analysis, inferred impact paths, before and after views, search and local CLI tests.
+
+## Checkout prototype · 2026-12-23
 
 - Created a baseline checkout graph and a sparse coupon patch.
 - Implemented two server-side execution paths with isolated simulated charges and order rows.
