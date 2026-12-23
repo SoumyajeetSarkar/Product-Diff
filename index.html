@@ -1,0 +1,103 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ProductDiff · Checkout</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202431;font:14px system-ui,sans-serif;background:white}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #dfe2e9;border-radius:8px;padding:8px 13px;font-weight:550}button:hover,select:hover{background:#f1efff}header,.bar,.row,footer{display:flex;align-items:center;gap:12px}header,.bar,footer{padding:14px 3vw;border-bottom:1px solid #e1e4eb;flex-wrap:wrap}header{height:62px}strong{font-size:19px;letter-spacing:-.9px}.logo{background:#593ae5;color:white;border-radius:10px;display:grid;place-items:center;width:32px;height:32px}.dim,small{color:#656e80}small{font-size:12px}i{font-style:normal}.fill{flex:1}.pill,.new{background:#eeebff;color:#593ae5;padding:5px 9px;font-size:12px;font-weight:650;border-radius:6px}.new{background:#def8ee;color:#087a58}h2{margin:0;font-size:19px;letter-spacing:-.6px}.tabs{background:#f0f1f5;border-radius:9px;padding:3px}.tabs button{border:0;background:transparent;color:#656e80;font-size:13px}.tabs .sel{background:white;box-shadow:0 1px 4px #2222;color:#5633df}
+#map{background:radial-gradient(#d9dde7 .9px,transparent 1px) 0 0/17px 17px,#f8f9fc;overflow:auto;position:relative;height:clamp(495px,calc(100dvh - 355px),830px)}
+#board{position:relative;width:1080px;height:454px;transform-origin:0 0}
+#frame{margin:auto;position:relative}#wires{position:absolute;inset:0}
+.node,.phone{position:absolute;background:white;border:1px solid #d8dce7;box-shadow:0 3px 6px #18295109,0 1px 2px #1829510a;border-radius:13px}
+.node{display:flex;align-items:center;text-align:left;width:186px;height:76px;gap:10px;padding:11px;font-size:14px;white-space:nowrap}.node small{display:block;font:11px monospace;margin-top:6px}.icon{display:grid;place-items:center;background:#edf1f9;color:#485b81;border-radius:9px;width:34px;height:36px}.added{border-color:#5fc8a5}.added .icon{background:#def8ee;color:#087a58}.changed{border-color:#a491f7}.changed .icon{background:#eeebff;color:#593ae5}.tag{position:absolute;top:-11px;right:9px;font-size:10px;padding:3px 7px}.active{outline:3px solid #6846e6;box-shadow:0 0 0 8px #7856ff20}.phone{left:18px;top:48px;width:233px;padding:17px;border-radius:20px}.phone h2{margin:12px 0 17px}.phone .row{margin:12px 0;font-size:13px}.food{background:#fff1d7;border-radius:12px;width:60px;height:60px;display:grid;place-items:center}.line{border-bottom:1px dashed #dce0e8;margin:18px 0}#place{width:100%;background:#603ee6;color:white;border:none;padding:12px;margin-top:5px}.green{color:#068258}.red{color:#bf394a}footer{border-top:1px solid #dfe2e9;font-size:13px}.key{display:flex;gap:15px;font-size:12px;color:#555e70}.key i:before{display:inline-block;content:'';width:14px;margin-right:5px;border-top:2px solid var(--c);vertical-align:middle}.key i:last-child:before{border-top-style:dashed}
+#log{padding:18px 3vw}.track{display:flex;align-items:center;gap:8px;margin-top:13px;overflow:auto;white-space:nowrap}.track b{min-width:72px;font-size:13px}.step{padding:6px 9px;font-size:12px;font-weight:500}.past{background:#eef2fb}.current{background:#5e40e1;color:white}.track strong{margin-left:auto;font-size:14px;letter-spacing:0}.track i{color:#929aae}dialog{width:min(440px,94vw);border:none;border-radius:16px;padding:25px;box-shadow:0 20px 60px #1b204944}dialog::backdrop{background:#20243150}pre{white-space:pre-wrap;font-size:13px;background:#f4f5fa;padding:13px;border-radius:9px}#note{font-size:13px}button:disabled{opacity:.5}#zoom{display:flex;gap:4px;align-items:center}#zoom button{padding:5px 10px}
+@media(max-width:760px){header{height:auto}.crumb,.key{display:none}.bar{gap:8px}.bar h2{width:100%}.tabs button,select{padding:7px;font-size:12px}#map{height:415px}.track{padding-bottom:6px}#note{width:100%}footer{gap:6px}.phone{top:48px}}
+</style>
+<header><span class=logo><svg width="24" height="24" fill="none" stroke="white" stroke-width="2.3"><path d="M6 4v16m0-8q12 0 12-7M6 12q12 0 12 7"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="19" r="2"/></svg></span><strong>ProductDiff</strong><span class=crumb> / &nbsp; bento / storefront</span><span class=fill></span><small>Sandbox</small><button onclick="info()">How it works</button></header>
+<div class=bar><span class=pill>PR #482</span><h2>Apply coupons at checkout</h2><span class=fill></span><div class=tabs id=tabs><button>Main</button><button class=sel>Compare</button><button>PR #482</button></div><select id=scenario aria-label="Scenario"><option>Valid coupon</option><option>Coupon outage</option></select></div>
+<div id=map><div id=frame><div id=board></div></div></div>
+<footer><div class=key><i style="--c:#119976">Added</i><i style="--c:#7151e4">Modified</i><i style="--c:#db6875">Removed</i></div><div class=fill></div><div id=zoom><button onclick="resize(-.15)">−</button><button id=fit onclick="resize(0)">Fit</button><button onclick="resize(.15)">+</button></div><button id=play>▶ Replay</button><select id=speed aria-label="Playback speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></footer>
+<section id=log><div class=row><b>Execution trace</b><span class=fill></span><small id=note aria-live=polite></small></div><div id=tracks></div></section>
+<dialog id=modal><div class=row><h2 id=heading></h2><span class=fill></span><button onclick="modal.close()">Close</button></div><div id=detail></div></dialog>
+<script>
+const {base,patch}=/*GRAPH*/,pr={...base,...patch},graphs=[base,pr],names=['Main','PR #482']
+const xy={order:[319,201],coupon:[593,49],pay:[593,201],error:[867,49],db:[867,201],done:[867,351]}
+const lines={'ui-order':'M251 239H319','order-pay':'M505 239H593','order-coupon':'M412 201V107Q412 87 432 87H593','coupon-pay':'M686 125V201','coupon-error':'M779 87H867','pay-db':'M779 239H867','db-done':'M960 277V351'}
+const icons={order:'M8 5L2 12L8 19M16 5L22 12L16 19M14 3L10 21',coupon:'M3 3H13L22 12L12 22L3 13ZM8 7v2',pay:'M2 5H22V19H2ZM2 10H22M6 15H10',db:'M4 6C4 1 20 1 20 6S4 11 4 6V18C4 23 20 23 20 18V6M4 12C4 17 20 17 20 12',done:'M4 12L10 18L21 6',error:'M12 2L23 21H1ZM12 9V13M12 16V18'}
+const edges=g=>Object.entries(g).flatMap(([k,v])=>v.slice(2).map(j=>k+'-'+j))
+let mode=1,runs=null,t=0,playing=false,scale=1,seq=0,last=0
+const visible=()=>mode===1?[0,1]:[mode/2],yen=n=>'¥'+n.toLocaleString('en-US')
+function draw(){
+ const before=edges(base),after=edges(pr),g=mode?pr:base
+ const paths=[...new Set(visible().flatMap(i=>edges(graphs[i])))].map(k=>{
+ const removed=mode===1&&!after.includes(k),added=mode&&!before.includes(k)
+ const c=removed?'#d96c80':added?'#14a37e':'#94a1b6'
+ return '<path id="'+k+'" d="'+lines[k]+'" stroke="'+c+'" stroke-dasharray="'+(removed?'5 5':'none')+'" marker-end="url(#'+(removed?'r':added?'a':'b')+')"/>'
+ }).join('')
+ board.innerHTML='<svg id=wires width=1080 height=454 fill=none stroke-width=2>'+['#94a1b6','#14a37e','#d96c80'].map((c,i)=>'<marker id="'+['b','a','r'][i]+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="'+c+'" d="M0 0L6 3L0 6Z"/></marker>').join('')+paths+'<circle id=p0 r=7 fill="#347ed6" stroke="white"/><circle id=p1 r=7 fill="#6943ee" stroke="white"/></svg>'
+ for(const [k,[x,y]] of Object.entries(xy)){
+ if(!g[k])continue
+ const change=mode&&patch[k]?(base[k]?'changed':'added'):''
+ board.insertAdjacentHTML('beforeend','<button id="n'+k+'" class="node '+change+'" onclick="inspectNode(\''+k+'\')" style="left:'+x+'px;top:'+y+'px"><span class=icon><svg width=21 height=21 viewBox="0 0 24 24" stroke=currentColor stroke-width=1.8 fill=none stroke-linejoin=round><path d="'+icons[k]+'"/></svg></span><span>'+g[k][0]+'<small>'+g[k][1]+'</small></span>'+(change?'<i class="tag '+(change==='added'?'new':'pill')+'">'+(change==='added'?'+ Added':'Modified')+'</i>':'')+'</button>')
+ }
+ board.insertAdjacentHTML('beforeend','<div id=nui class=phone><small>● &nbsp; BENTO &nbsp; / &nbsp; Delivery</small><h2>Checkout</h2><div class=row><div class=food><svg width=55 height=55 viewBox="0 0 60 60"><path stroke="#8e4929" stroke-width="2" d="M28 25L52 3M32 26L56 7"/><ellipse cx="30" cy="30" rx="25" ry="13" fill="#e35b29"/><ellipse cx="30" cy="29" rx="21" ry="10" fill="#f9bc48"/><path d="M13 28q12 -15 19 0t14 0m-28 4q10-14 16 0" fill="none" stroke="#fff4a4" stroke-width="3"/><circle cx="38" cy="24" r="8" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fa8f17"/><path d="M5 29Q30 47 55 29Q51 54 30 54T5 29" fill="#27445a"/><path d="M9 37Q30 50 51 37" fill="none" stroke="#fff"/></svg></div><div><b>Miso ramen</b><br><small>1 × ¥1,300</small></div></div><div class=row>Delivery<span class=fill></span>¥200</div><div class="row green">'+(mode?'SAVE20<span class=fill></span>'+(scenario.selectedIndex?'Pending':'−¥300'):'No coupon')+'</div><div class=line></div><div class=row><b>Total</b><span class=fill></span><b>'+(!mode?'¥1,500':scenario.selectedIndex?'Pending':(mode===1?'<s class=dim>¥1,500</s> &nbsp;':'')+'¥1,200')+'</b></div><button id=place onclick="run()">Place order &nbsp; →</button></div>')
+ render()
+}
+function resize(d){
+ scale=d?Math.max(.28,Math.min(2,scale+d)):Math.min(1.6,Math.max(.78,map.clientWidth/1090),(map.clientHeight-6)/454)
+ frame.style.width=1080*scale+'px';frame.style.height=454*scale+'px'
+ frame.style.top=Math.max(0,(map.clientHeight-454*scale)/2)+'px'
+ board.style.transform='scale('+scale+')';fit.textContent=Math.round(scale*100)+'% · Fit'
+}
+function show(title,html){heading.textContent=title;detail.innerHTML=html;modal.showModal()}
+function info(){show('Checkout sandbox','<p>Press Place order to run both versions on a sample server. The animation replays returned events at a readable speed. Timing is illustrative.</p><p>Switch to Coupon outage to see the PR stop before charging. Select a node for its routes or any trace step to seek.</p><p>The base graph and patch are defined in flow.js. Payments and database writes are simulated in memory. No GitHub repository is connected.</p>')}
+function inspectNode(k){
+ playing=false;render()
+ show(pr[k][0],graphs.map((g,i)=>{
+ const e=runs?.[i].trace.find(v=>v.id===k)
+ return '<h4>'+names[i]+'</h4><pre>'+(!g[k]?'Absent':g[k][1]+'\nNext → '+(g[k].slice(2).map(j=>g[j][0]).join(' / ')||'End')+(e?'\n'+e.status+' · '+yen(e.before)+' → '+yen(e.total):runs?'\nSkipped':'\nNo trace yet'))+'</pre>'
+ }).join(''))
+}
+function lengthOfRun(){return Math.max(...visible().map(i=>runs[i].trace.length))-1}
+function render(){
+ document.querySelectorAll('.active').forEach(el=>el.classList.remove('active'))
+ p0.style.display=p1.style.display='none'
+ play.textContent=playing?'Ⅱ Pause':runs&&t<lengthOfRun()?'▶ Resume':'↻ Replay'
+ play.disabled=!runs
+ if(!runs){tracks.dataset.key="";tracks.innerHTML='<p class=dim>Press <b>Place order</b> to compare the checkout paths. Select any service to inspect its connections.</p>';return}
+ note.textContent=playing?'Replaying server events':t>=lengthOfRun()?'Complete · simulated payments':'Paused'
+ const markup=visible().map(i=>{
+ const {trace,charged}=runs[i],idx=Math.min(Math.floor(t),trace.length-1),k=trace[idx].id
+ document.getElementById('n'+k).classList.add('active')
+ if(trace[idx+1]){
+ const path=document.getElementById(k+'-'+trace[idx+1].id),pos=path.getPointAtLength(path.getTotalLength()*(t-idx)),pulse=document.getElementById('p'+i)
+ pulse.setAttribute('cx',pos.x);pulse.setAttribute('cy',pos.y+(mode===1?(i?4:-4):0));pulse.style.display=''
+ }
+ return '<div class=track><b style="color:'+(i?'#6943ee':'#347ed6')+'">'+names[i]+'</b>'+trace.map(({id},j)=>'<button onclick="seek('+j+')" class="step '+(idx===j?'current':idx>j?'past':'')+'">'+pr[id][0]+'</button>').join('<i>→</i>')+'<strong class="'+(charged?'green':'red')+'">'+(idx===trace.length-1?(charged?yen(charged):'No charge'):'…')+'</strong></div>'
+ }).join('')
+ if(tracks.dataset.key!==seq+"-"+Math.floor(t)){tracks.dataset.key=seq+"-"+Math.floor(t);tracks.innerHTML=markup}
+ if(innerWidth<760&&playing){const a=runs[visible().at(-1)].trace;map.scrollLeft=Math.max(0,((xy[a[Math.min(a.length-1,Math.floor(t))].id]?.[0]||0)+90)*scale-map.clientWidth/2)}
+}
+function seek(j){playing=false;t=j;render()}
+let raf
+function tick(now){
+ if(!playing)return
+ t=Math.min(lengthOfRun(),t+Math.max(0,now-last)*Number(speed.value)/900);last=now
+ playing=t<lengthOfRun();render();if(playing)raf=requestAnimationFrame(tick)
+}
+function start(){cancelAnimationFrame(raf);playing=true;last=performance.now();raf=requestAnimationFrame(tick)}
+async function run(){
+ const token=++seq
+ playing=false;runs=null;t=0;render();note.textContent='Running sandbox…'
+ try{
+ const data=await (await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fault:!!scenario.selectedIndex})})).json()
+ if(token!==seq)return
+ runs=data;try{localStorage.setItem('checkout'+scenario.selectedIndex,JSON.stringify(runs))}catch{}
+ start()
+ }catch{note.textContent='Request failed. Try Place order again.'}
+}
+play.onclick=()=>{if(playing){playing=false;render()}else{if(t>=lengthOfRun())t=0;start()}}
+function reset(){
+ ++seq;playing=false;runs=null;t=0;note.textContent=''
+ try{runs=JSON.parse(localStorage.getItem('checkout'+scenario.selectedIndex));if(runs)t=lengthOfRun()}catch{runs=null}
+ draw()
+}
+Array.from(tabs.children).forEach((b,i)=>b.onclick=()=>{mode=i;Array.from(tabs.children).forEach(el=>el.classList.toggle('sel',b===el));reset()})
+scenario.onchange=reset;window.onresize=()=>resize(0);reset();resize(0)
+</script></html>
